@@ -1,0 +1,397 @@
+<script>
+var LANG = localStorage.getItem('lang') || 'tr';
+
+var DICT = {
+tr:{app_title:'Harekete Geçirici',teacher_panel:'Hoca Paneli',logout:'Çıkış Yap',welcome_title:'Hoş Geldin!',welcome_sub:'Seni tanıyalım, sana özel teşvikler ve stratejiler hazırlayalım.',name_label:'Adın Soyadın',name_placeholder:'Adını yaz',email_label:'E-posta Adresin',email_placeholder:'eposta@dicle.edu.tr',login:'Giriş Yap',teacher_link:'Hoca girişi',quick_access:'Hızlı Erişim',incentives:'Teşvikler',strategies:'Stratejiler',feedback:'Geri Bildirim',discovery:'Buluş Defteri',suggestions_title:'Senin İçin Teşvikler',stat_points:'Toplam Puan',stat_feedback:'Geri Bildirim',stat_discovery:'Buluş',stat_status:'Durumun',claim:'Hak Et',left_stock:'adet kaldı',no_inc_yet:'Henüz teşvik yok',no_inc_yet_teacher:'Hocan yakında yeni teşvikler ekleyecek.',no_inc_see:'Hocan teşvik eklediğinde burada görünecek.',no_strat:'Sana özel strateji yok',no_strat_desc:'Hocan stratejileri eklediğinde burada listelenecek.',how_found:'Bu stratejiyi nasıl buldun?',share_thoughts:'Düşüncelerini paylaş, eksik varsa belirt...',send:'Gönder',rate_required:'Lütfen bir puan ver.',feedback_thanks:'Geri bildirimin alındı. Teşekkürler! 💚',no_strat_feedback:'Henüz strateji yok',no_strat_feedback_desc:'Önce stratejiler eklenmeli.',new_discovery:'Yeni Buluş Ekle',what_discovered:'Bulduğun veya keşfettiğin şey',disc_placeholder:'Ne keşfettin?',how_happened:'Nasıl oldu? Biraz anlat',describe_disc:'Keşfini detaylandır...',joy_level:'Haz Derecesi',save_discovery:'Buluşunu Kaydet',disc_saved:'Buluşun kaydedildi! 🌟',disc_history:'Buluş Geçmişin',no_disc:'Henüz buluş yok',no_disc_desc:'İlk buluşunu ekle ve haz defterine kaydet.',engagement:'📊 Katılım Analizin',nav_home:'Ana Sayfa',nav_incentives:'Teşvikler',nav_strategies:'Stratejiler',nav_feedback:'G.Bildirim',nav_discovery:'Buluş',hg_students:'Öğrenciler',hg_add_strat:'Strateji Ekle',hg_add_inc:'Teşvik Ekle',hg_feedback:'Bildirimler',hg_discoveries:'Buluşlar',hg_analytics:'Analitik',student_table:'Öğrenci Listesi',no_students:'Henüz öğrenci yok',col_name:'Ad',col_email:'Email',col_status:'Durum',col_points:'Puan',new_strat:'Yeni Strateji Ekle',st_title:'Başlık',st_title_ph:'Strateji başlığı',st_desc:'Açıklama',st_desc_ph:'Strateji detayları...',st_type:'Tip',st_target:'Hedef Durum',save_strat:'Stratejiyi Kaydet',existing_strat:'Mevcut Stratejiler',delete:'Sil',new_inc:'Yeni Teşvik Ekle',inc_title:'Başlık',inc_title_ph:'Teşvik başlığı',inc_desc:'Açıklama',inc_desc_ph:'Teşvik detayları...',inc_points:'Puan Değeri',inc_stock:'Stok Adedi',save_inc:'Teşviği Kaydet',existing_inc:'Mevcut Teşvikler',hg_login_title:'Hoca Girişi',hg_enter_pin:'Devam etmek için PIN kodunu girin',hg_login:'Giriş Yap',cancel:'Vazgeç',all_feedback:'Tüm Geri Bildirimler',all_disc:'Tüm Buluşlar',strat_prefix:'Strateji: ',pasif:'Pasif',aktif:'Aktif',harekete:'Harekete Geçti',inc_type:'Teşvik',disc_type:'Keşif',fb_type:'Geri Bildirim',general_type:'Genel',all_type:'Tümü',conn_error:'Bağlantı hatası.',try_again:'Lütfen tekrar dene.',data_error:'Veri alınamadı.',inc_load_err:'Teşvikler yüklenemedi.',save_err:'Kaydedilemedi.',send_err:'Gönderilemedi.',welcome_new:'Aramıza hoş geldin, ',welcome_new_sfx:'! 🎉',welcome_back:'Tekrar hoş geldin, ',welcome_back_sfx:'!',reward_msg:'Teşvik hakedildi! Yeni puanın: ',reward_sfx:' 🎉',wrong_pin:'Hatalı PIN.',strat_added:'Strateji eklendi.',inc_added:'Teşvik eklendi.',strat_del:'Strateji silindi.',inc_del:'Teşvik silindi.',del_err:'Silinemedi.',unknown:'Bilinmeyen',avg_pts:'Ort. Puan',avg_joy:'Ort. Haz',title_required:'Lütfen bir başlık yaz.',title_required_gen:'Başlık gerekli.',claim_err:'Bir hata oluştu.',not_found:'bulunamadı.',out_of_stock:'Bu teşvik tükendi.',not_found_student:'Öğrenci bulunamadı.',not_found_inc:'Teşvik bulunamadı.',hg_welcome:'Hoca paneline hoş geldiniz.'},
+en:{app_title:'Student Activator',teacher_panel:'Teacher Panel',logout:'Log Out',welcome_title:'Welcome!',welcome_sub:"Let's get to know you and prepare special incentives and strategies.",name_label:'Your Name',name_placeholder:'Enter your name',email_label:'Email Address',email_placeholder:'email@dicle.edu.tr',login:'Sign In',teacher_link:'Teacher login',quick_access:'Quick Access',incentives:'Incentives',strategies:'Strategies',feedback:'Feedback',discovery:'Discovery Log',suggestions_title:'Incentives For You',stat_points:'Total Points',stat_feedback:'Feedback',stat_discovery:'Discoveries',stat_status:'Your Status',claim:'Claim',left_stock:' left',no_inc_yet:'No incentives yet',no_inc_yet_teacher:'Your teacher will add new incentives soon.',no_inc_see:'Incentives from your teacher will appear here.',no_strat:'No strategies for you',no_strat_desc:'Strategies will be listed here once your teacher adds them.',how_found:'How did you find this strategy?',share_thoughts:'Share your thoughts, note any gaps...',send:'Send',rate_required:'Please give a rating.',feedback_thanks:'Feedback received. Thank you! 💚',no_strat_feedback:'No strategies yet',no_strat_feedback_desc:'Strategies must be added first.',new_discovery:'Add New Discovery',what_discovered:'What you discovered',disc_placeholder:'What did you discover?',how_happened:'How did it happen? Tell us',describe_disc:'Describe your discovery...',joy_level:'Joy Level',save_discovery:'Save Discovery',disc_saved:'Discovery saved! 🌟',disc_history:'Your Discovery History',no_disc:'No discoveries yet',no_disc_desc:'Add your first discovery to your joy journal.',engagement:'📊 Your Engagement Analysis',nav_home:'Home',nav_incentives:'Incentives',nav_strategies:'Strategies',nav_feedback:'Feedback',nav_discovery:'Discovery',hg_students:'Students',hg_add_strat:'Add Strategy',hg_add_inc:'Add Incentive',hg_feedback:'Feedback',hg_discoveries:'Discoveries',hg_analytics:'Analytics',student_table:'Student List',no_students:'No students yet',col_name:'Name',col_email:'Email',col_status:'Status',col_points:'Points',new_strat:'Add New Strategy',st_title:'Title',st_title_ph:'Strategy title',st_desc:'Description',st_desc_ph:'Strategy details...',st_type:'Type',st_target:'Target Status',save_strat:'Save Strategy',existing_strat:'Existing Strategies',delete:'Delete',new_inc:'Add New Incentive',inc_title:'Title',inc_title_ph:'Incentive title',inc_desc:'Description',inc_desc_ph:'Incentive details...',inc_points:'Point Value',inc_stock:'Stock Quantity',save_inc:'Save Incentive',existing_inc:'Existing Incentives',hg_login_title:'Teacher Login',hg_enter_pin:'Enter your PIN to continue',hg_login:'Sign In',cancel:'Cancel',all_feedback:'All Feedback',all_disc:'All Discoveries',strat_prefix:'Strategy: ',pasif:'Inactive',aktif:'Active',harekete:'Activated',inc_type:'Incentive',disc_type:'Discovery',fb_type:'Feedback',general_type:'General',all_type:'All',conn_error:'Connection error.',try_again:'Please try again.',data_error:'Could not load data.',inc_load_err:'Failed to load incentives.',save_err:'Could not save.',send_err:'Could not send.',welcome_new:'Welcome aboard, ',welcome_new_sfx:'! 🎉',welcome_back:'Welcome back, ',welcome_back_sfx:'!',reward_msg:'Incentive claimed! New points: ',reward_sfx:' 🎉',wrong_pin:'Wrong PIN.',strat_added:'Strategy added.',inc_added:'Incentive added.',strat_del:'Strategy deleted.',inc_del:'Incentive deleted.',del_err:'Could not delete.',unknown:'Unknown',avg_pts:'Avg Points',avg_joy:'Avg Joy',title_required:'Please enter a title.',title_required_gen:'Title required.',claim_err:'An error occurred.',not_found:' not found.',out_of_stock:'This incentive is out of stock.',not_found_student:'Student not found.',not_found_inc:'Incentive not found.',hg_welcome:'Welcome to the teacher panel.'}
+};
+
+function t(key){var lang=LANG==='en'?'en':'tr';return(DICT[lang]&&DICT[lang][key])||key;}
+function applyLanguage(){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){el.placeholder=t(el.dataset.i18nPlaceholder);});
+  var btn=document.getElementById('lang-btn');if(btn){btn.textContent=LANG==='en'?'EN':'TR';btn.classList.toggle('en',LANG==='en');}
+  document.documentElement.lang=LANG;
+  if(state.ogrenci)loadScreenData(state.screen);
+  else if(state.hgMode&&state.hgPinOk)loadHgScreen();
+  updateHeader();
+}
+function toggleLang(){LANG=LANG==='en'?'tr':'en';localStorage.setItem('lang',LANG);applyLanguage();}
+
+var state={ogrenci:null,screen:'welcome',hgMode:false,hgPinOk:false,hgSubScreen:'ogrenciler',charts:{}};
+var NAV_SCREENS=['home','tesvikler','stratejiler','geribildirim','bulus'];
+
+function init(){
+  applyLanguage();
+  var params=new URLSearchParams(window.location.search);
+  var saved=localStorage.getItem('ogrenci_aktivasyon');
+  if(saved){try{state.ogrenci=JSON.parse(saved);}catch(e){state.ogrenci=null;}}
+  if(params.get('rol')==='hg'){state.hgMode=true;showPinModal();return;}
+  if(state.ogrenci){navigate('home');}else{navigate('welcome');}
+  bindBottomNav();bindHgNav();
+}
+
+function toast(msg,type){type=type||'info';var c=document.getElementById('toast-container');var el=document.createElement('div');el.className='toast toast-'+type;el.textContent=msg;c.appendChild(el);setTimeout(function(){el.style.opacity='0';el.style.transition='opacity .3s';setTimeout(function(){el.remove();},300);},3000);}
+
+function navigate(screen){
+  state.screen=screen;
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  var el=document.getElementById('screen-'+screen);if(el)el.classList.add('active');
+  updateBottomNav();updateHeader();loadScreenData(screen);
+}
+
+function updateBottomNav(){
+  var nav=document.getElementById('bottom-nav');if(!nav)return;
+  nav.style.display=(state.hgMode&&state.hgPinOk)?'none':'flex';
+  if(state.hgMode&&state.hgPinOk)return;
+  nav.querySelectorAll('.nav-item').forEach(function(btn){btn.classList.toggle('active',btn.dataset.screen===state.screen);});
+}
+
+function updateHeader(){
+  var title=document.getElementById('header-title');
+  var userEl=document.getElementById('header-user');
+  var logoutBtn=document.getElementById('btn-logout');
+  if(state.hgMode&&state.hgPinOk){title.textContent=t('teacher_panel');userEl.textContent='';logoutBtn.style.display='inline-flex';}
+  else if(state.ogrenci){title.textContent=t('app_title');userEl.textContent=state.ogrenci.ad;logoutBtn.style.display='inline-flex';}
+  else{title.textContent=t('app_title');userEl.textContent='';logoutBtn.style.display='none';}
+}
+
+function bindBottomNav(){
+  document.querySelectorAll('#bottom-nav .nav-item').forEach(function(btn){btn.addEventListener('click',function(){if(state.ogrenci)navigate(btn.dataset.screen);});});
+}
+
+function bindHgNav(){
+  document.querySelectorAll('#hg-nav .t-pill').forEach(function(pill){pill.addEventListener('click',function(){state.hgSubScreen=pill.dataset.hg;document.querySelectorAll('#hg-nav .t-pill').forEach(function(p){p.classList.remove('active');});pill.classList.add('active');loadHgScreen();});});
+}
+
+function loadScreenData(screen){
+  if(!state.ogrenci&&screen!=='welcome')return;
+  switch(screen){case'home':loadHome();break;case'tesvikler':loadTesvikler();break;case'stratejiler':loadStratejiler();break;case'geribildirim':loadGeriBildirimEkrani();break;case'bulus':loadBulusEkrani();break;case'profil':loadProfil();break;}
+}
+
+function girisYap(){
+  var ad=document.getElementById('giris-ad').value.trim();
+  var email=document.getElementById('giris-email').value.trim();
+  if(!ad){toast(t('title_required'),'error');return;}
+  if(!email){toast(t('rate_required'),'error');return;}
+  document.getElementById('screen-welcome').querySelector('button').disabled=true;
+  google.script.run.withSuccessHandler(function(r){
+    document.getElementById('screen-welcome').querySelector('button').disabled=false;
+    if(r.error){toast(r.error,'error');return;}
+    state.ogrenci=r;try{localStorage.setItem('ogrenci_aktivasyon',JSON.stringify(r));}catch(e){}
+    state.hgMode=false;state.hgPinOk=false;updateHeader();navigate('home');
+    if(r.yeni)toast(t('welcome_new')+r.ad+t('welcome_new_sfx'),'success');
+    else toast(t('welcome_back')+r.ad+t('welcome_back_sfx'),'info');
+  }).withFailureHandler(function(){
+    document.getElementById('screen-welcome').querySelector('button').disabled=false;
+    toast(t('try_again'),'error');
+  }).loginOgrenci(ad,email);
+}
+
+function cikisYap(){if(state.hgMode){state.hgMode=false;state.hgPinOk=false;}state.ogrenci=null;try{localStorage.removeItem('ogrenci_aktivasyon');}catch(e){}navigate('welcome');}
+
+function loadHome(){
+  document.getElementById('home-stats').innerHTML='<div class="spinner"></div>';
+  document.getElementById('home-suggestions').innerHTML='<div class="spinner"></div>';
+  google.script.run.withSuccessHandler(function(r){
+    if(r.error){document.getElementById('home-stats').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('data_error')+'</span></div>';return;}
+    var durumText=r.durum==='Pasif'?t('pasif'):(r.durum==='Aktif'?t('aktif'):(r.durum==='Harekete Geçti'?t('harekete'):r.durum));
+    document.getElementById('home-stats').innerHTML=
+      '<div class="stat-card"><div class="stat-value">'+r.puan+'</div><div class="stat-label">'+t('stat_points')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-value">'+r.geriBildirimSayisi+'</div><div class="stat-label">'+t('stat_feedback')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-value">'+r.bulusSayisi+'</div><div class="stat-label">'+t('stat_discovery')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-value" style="color:var(--accent)">'+durumText+'</div><div class="stat-label">'+t('stat_status')+'</div></div>';
+  }).withFailureHandler(function(){document.getElementById('home-stats').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).getOgrenciOzet(state.ogrenci.id);
+  google.script.run.withSuccessHandler(function(tesvikler){
+    var html='';
+    if(tesvikler.length===0){html='<div class="empty-state"><span class="empty-state-icon">🎁</span><div class="empty-state-title">'+t('no_inc_yet')+'</div><div class="empty-state-text">'+t('no_inc_yet_teacher')+'</div></div>';}
+    else{html='<div class="card-header"><span class="card-title">'+t('suggestions_title')+'</span></div>';
+      for(var i=0;i<Math.min(tesvikler.length,3);i++){var ti=tesvikler[i];
+        html+='<div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border)">'+
+          '<div><strong style="font-size:.9rem">'+escapeHtml(ti.baslik)+'</strong><br><span style="font-size:.75rem;color:var(--text-muted)">+'+ti.puan+' '+t('stat_points').toLowerCase()+'</span></div>'+
+          '<button class="btn btn-accent btn-sm" onclick="hakEt(\''+ti.id+'\')">'+t('claim')+'</button></div>';}}
+    document.getElementById('home-suggestions').innerHTML=html;
+  }).withFailureHandler(function(){document.getElementById('home-suggestions').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('inc_load_err')+'</span></div>';}).getTesvikler();
+}
+
+function loadTesvikler(){
+  document.getElementById('tesvik-list').innerHTML='<div class="spinner"></div>';
+  google.script.run.withSuccessHandler(function(tesvikler){
+    if(tesvikler.length===0){document.getElementById('tesvik-list').innerHTML='<div class="empty-state"><span class="empty-state-icon">🎁</span><div class="empty-state-title">'+t('no_inc_yet')+'</div><div class="empty-state-text">'+t('no_inc_see')+'</div></div>';return;}
+    var html='';
+    for(var i=0;i<tesvikler.length;i++){var ti=tesvikler[i];
+      html+='<div class="card"><div class="card-header"><span class="card-title">'+escapeHtml(ti.baslik)+'</span><span class="card-badge badge-accent">+'+ti.puan+' '+t('stat_points')+'</span></div>'+
+        '<p class="card-text">'+escapeHtml(ti.aciklama)+'</p>'+
+        '<div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px">'+
+        '<span style="font-size:.75rem;color:var(--text-muted)">'+ti.stok+' '+t('left_stock')+'</span>'+
+        '<button class="btn btn-accent btn-sm" onclick="hakEt(\''+ti.id+'\')" '+(ti.stok<=0?'disabled':'')+'>'+t('claim')+'</button></div></div>';}
+    document.getElementById('tesvik-list').innerHTML=html;
+  }).withFailureHandler(function(){document.getElementById('tesvik-list').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).getTesvikler();
+}
+
+function hakEt(tesvikId){
+  google.script.run.withSuccessHandler(function(r){
+    if(r.error){toast(r.mesaj||t('claim_err'),'error');return;}
+    state.ogrenci.puan=r.yeniPuan;try{localStorage.setItem('ogrenci_aktivasyon',JSON.stringify(state.ogrenci));}catch(e){}
+    toast(t('reward_msg')+r.yeniPuan+t('reward_sfx'),'success');loadTesvikler();loadHome();
+  }).withFailureHandler(function(){toast(t('conn_error'),'error');}).hakEtTesvik(tesvikId,state.ogrenci.id);
+}
+
+function loadStratejiler(){
+  document.getElementById('strateji-list').innerHTML='<div class="spinner"></div>';
+  google.script.run.withSuccessHandler(function(stratejiler){
+    if(stratejiler.length===0){document.getElementById('strateji-list').innerHTML='<div class="empty-state"><span class="empty-state-icon">📋</span><div class="empty-state-title">'+t('no_strat')+'</div><div class="empty-state-text">'+t('no_strat_desc')+'</div></div>';return;}
+    var html='';
+    for(var i=0;i<stratejiler.length;i++){var s=stratejiler[i];
+      var tipText=s.tip==='Teşvik'?t('inc_type'):(s.tip==='Keşif'?t('disc_type'):(s.tip==='Geri Bildirim'?t('fb_type'):t('general_type')));
+      var tipBadge=s.tip==='Teşvik'?'badge-accent':(s.tip==='Keşif'?'badge-success':'badge-pri');
+      html+='<div class="card"><div class="card-header"><span class="card-title">'+escapeHtml(s.baslik)+'</span><span class="card-badge '+tipBadge+'">'+escapeHtml(tipText)+'</span></div>'+
+        '<p class="card-text">'+escapeHtml(s.aciklama)+'</p></div>';}
+    document.getElementById('strateji-list').innerHTML=html;
+  }).withFailureHandler(function(){document.getElementById('strateji-list').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).getStratejiler(state.ogrenci.id);
+}
+
+function loadGeriBildirimEkrani(){
+  document.getElementById('gb-list').innerHTML='<div class="spinner"></div>';
+  google.script.run.withSuccessHandler(function(stratejiler){
+    if(stratejiler.length===0){document.getElementById('gb-list').innerHTML='<div class="empty-state"><span class="empty-state-icon">💬</span><div class="empty-state-title">'+t('no_strat_feedback')+'</div><div class="empty-state-text">'+t('no_strat_feedback_desc')+'</div></div>';return;}
+    var html='';
+    for(var i=0;i<stratejiler.length;i++){var s=stratejiler[i];
+      html+='<div class="card" id="gb-card-'+i+'"><div class="card-header"><span class="card-title">'+escapeHtml(s.baslik)+'</span></div>'+
+        '<p class="card-text" style="margin-bottom:12px">'+t('how_found')+'</p>'+
+        '<div class="stars" id="stars-'+i+'">'+
+          '<span class="star" data-val="1" onclick="setStar('+i+',1)">★</span>'+
+          '<span class="star" data-val="2" onclick="setStar('+i+',2)">★</span>'+
+          '<span class="star" data-val="3" onclick="setStar('+i+',3)">★</span>'+
+          '<span class="star" data-val="4" onclick="setStar('+i+',4)">★</span>'+
+          '<span class="star" data-val="5" onclick="setStar('+i+',5)">★</span></div>'+
+        '<textarea class="form-textarea" id="yorum-'+i+'" placeholder="'+t('share_thoughts')+'" style="margin-top:8px;min-height:60px"></textarea>'+
+        '<button class="btn btn-primary btn-sm" style="margin-top:8px" onclick="gonderGeriBildirim(\''+s.id+'\','+i+')">'+t('send')+'</button></div>';}
+    document.getElementById('gb-list').innerHTML=html;
+    for(var j=0;j<stratejiler.length;j++){window['_star_'+j]=0;}
+  }).withFailureHandler(function(){document.getElementById('gb-list').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).getStratejiler(state.ogrenci.id);
+}
+
+function setStar(idx,val){window['_star_'+idx]=val;var starsEl=document.getElementById('stars-'+idx);if(!starsEl)return;starsEl.querySelectorAll('.star').forEach(function(s){s.classList.toggle('active',Number(s.dataset.val)<=val);});}
+
+function gonderGeriBildirim(stratejiId,idx){
+  var puan=window['_star_'+idx]||0;if(puan===0){toast(t('rate_required'),'error');return;}
+  var yorum=document.getElementById('yorum-'+idx).value.trim();
+  google.script.run.withSuccessHandler(function(r){
+    if(r.error){toast(t('send_err'),'error');return;}
+    toast(t('feedback_thanks'),'success');
+    var card=document.getElementById('gb-card-'+idx);if(card)card.style.opacity='0.4';
+    document.getElementById('yorum-'+idx).disabled=true;document.getElementById('stars-'+idx).style.pointerEvents='none';
+  }).withFailureHandler(function(){toast(t('conn_error'),'error');}).gonderGeriBildirim(state.ogrenci.id,stratejiId,puan,yorum);
+}
+
+function loadBulusEkrani(){
+  document.getElementById('bulus-timeline').innerHTML='<div class="spinner"></div>';
+  google.script.run.withSuccessHandler(function(buluslar){
+    if(buluslar.length===0){document.getElementById('bulus-timeline').innerHTML='<div class="empty-state"><span class="empty-state-icon">💡</span><div class="empty-state-title">'+t('no_disc')+'</div><div class="empty-state-text">'+t('no_disc_desc')+'</div></div>';return;}
+    var html='<div class="timeline">';
+    for(var i=0;i<buluslar.length;i++){var b=buluslar[i];
+      html+='<div class="timeline-item"><div class="timeline-date">'+(b.tarih||'')+'</div><div class="timeline-content">'+
+        '<h4>'+escapeHtml(b.baslik)+' <span style="font-weight:400;color:var(--text-muted)">'+t('joy_level')+': '+'★'.repeat(b.hazDerecesi)+'</span></h4>'+
+        '<p>'+escapeHtml(b.aciklama)+'</p></div></div>';}
+    html+='</div>';document.getElementById('bulus-timeline').innerHTML=html;
+  }).withFailureHandler(function(){document.getElementById('bulus-timeline').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).getBuluslar(state.ogrenci.id);
+}
+
+function bulusEkle(){
+  var baslik=document.getElementById('bulus-baslik').value.trim();
+  var aciklama=document.getElementById('bulus-aciklama').value.trim();
+  var haz=Number(document.getElementById('bulus-haz').value);
+  if(!baslik){toast(t('title_required'),'error');return;}
+  google.script.run.withSuccessHandler(function(r){
+    if(r.error){toast(t('save_err'),'error');return;}
+    toast(t('disc_saved'),'success');
+    document.getElementById('bulus-baslik').value='';document.getElementById('bulus-aciklama').value='';
+    document.getElementById('bulus-haz').value=3;document.getElementById('haz-deger-label').textContent='3';
+    loadBulusEkrani();
+  }).withFailureHandler(function(){toast(t('conn_error'),'error');}).ekleBulus(state.ogrenci.id,baslik,aciklama,haz);
+}
+
+function loadProfil(){
+  Object.keys(state.charts).forEach(function(k){if(state.charts[k])state.charts[k].destroy();state.charts[k]=null;});
+  google.script.run.withSuccessHandler(function(data){
+    if(data.error)return;
+    var gbCtx=document.getElementById('chart-geriBildirim');
+    if(gbCtx&&data.gbLabels&&data.gbLabels.length>0){
+      state.charts.gb=new Chart(gbCtx,{type:'bar',data:{labels:data.gbLabels,datasets:[{label:t('stat_points'),data:data.gbValues,backgroundColor:'#6366f1',borderRadius:6}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:5,ticks:{stepSize:1}}}}});
+    }
+    var hazCtx=document.getElementById('chart-haz');
+    if(hazCtx&&data.blLabels&&data.blLabels.length>0){
+      state.charts.haz=new Chart(hazCtx,{type:'line',data:{labels:data.blLabels,datasets:[{label:t('joy_level'),data:data.blValues,borderColor:'#06b6d4',backgroundColor:'rgba(6,182,212,0.1)',fill:true,tension:0.3,pointRadius:5}]},options:{responsive:true,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:5,ticks:{stepSize:1}}}}});
+    }
+  }).withFailureHandler(function(){}).getAnalitik(state.ogrenci.id);
+}
+
+function hgModunaGec(){showPinModal();}
+function showPinModal(){document.getElementById('modal-pin').classList.add('show');document.getElementById('pin-input').value='';setTimeout(function(){document.getElementById('pin-input').focus();},100);}
+
+function hgDogrula(){
+  var pin=document.getElementById('pin-input').value.trim();
+  if(!pin){toast(t('wrong_pin'),'error');return;}
+  google.script.run.withSuccessHandler(function(r){
+    if(r.gecerli){state.hgMode=true;state.hgPinOk=true;state.ogrenci=null;state.screen='hg';state.hgSubScreen='ogrenciler';
+      try{localStorage.removeItem('ogrenci_aktivasyon');}catch(e){}
+      document.getElementById('modal-pin').classList.remove('show');
+      document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+      document.getElementById('screen-hg').classList.add('active');
+      updateBottomNav();updateHeader();resetHgNav();loadHgScreen();toast(t('hg_welcome'),'info');
+    }else{toast(t('wrong_pin'),'error');}
+  }).withFailureHandler(function(){toast(t('conn_error'),'error');}).hgGiris(pin);
+}
+
+function hgIptal(){document.getElementById('modal-pin').classList.remove('show');if(!state.hgPinOk){state.hgMode=false;navigate('welcome');}}
+function resetHgNav(){document.querySelectorAll('#hg-nav .t-pill').forEach(function(p){p.classList.remove('active');});var first=document.querySelector('#hg-nav .t-pill[data-hg="'+state.hgSubScreen+'"]');if(first)first.classList.add('active');else document.querySelector('#hg-nav .t-pill').classList.add('active');}
+
+function loadHgScreen(){
+  var holder=document.getElementById('hg-content');holder.innerHTML='<div class="spinner"></div>';
+  switch(state.hgSubScreen){case'ogrenciler':loadHgOgrenciler();break;case'strateji-ekle':renderHgStratejiForm();break;case'tesvik-ekle':renderHgTesvikForm();break;case'bildirimler':loadHgBildirimler();break;case'buluslar':loadHgBuluslar();break;case'analitik':loadHgAnalitik();break;}
+}
+
+function loadHgOgrenciler(){
+  google.script.run.withSuccessHandler(function(liste){
+    var holder=document.getElementById('hg-content');
+    if(liste.length===0){holder.innerHTML='<div class="empty-state"><span class="empty-state-icon">👥</span><div class="empty-state-title">'+t('no_students')+'</div></div>';return;}
+    var html='<div class="card"><div class="card-header"><span class="card-title">'+t('student_table')+' ('+liste.length+')</span></div>';
+    html+='<table style="width:100%;font-size:.8rem;border-collapse:collapse"><thead><tr style="text-align:left"><th style="padding:8px">'+t('col_name')+'</th><th style="padding:8px">'+t('col_email')+'</th><th style="padding:8px">'+t('col_status')+'</th><th style="padding:8px">'+t('col_points')+'</th></tr></thead><tbody>';
+    for(var i=0;i<liste.length;i++){var o=liste[i];
+      var durumText=o.durum==='Pasif'?t('pasif'):(o.durum==='Harekete Geçti'?t('harekete'):t('aktif'));
+      var durumClass=o.durum==='Pasif'?'badge-warning':(o.durum==='Harekete Geçti'?'badge-success':'badge-pri');
+      html+='<tr style="border-top:1px solid var(--border)"><td style="padding:8px;font-weight:500">'+escapeHtml(o.ad)+'</td><td style="padding:8px;color:var(--text-muted)">'+escapeHtml(o.email)+'</td><td style="padding:8px"><span class="card-badge '+durumClass+'">'+durumText+'</span></td><td style="padding:8px;font-weight:600">'+o.puan+'</td></tr>';}
+    html+='</tbody></table></div>';holder.innerHTML=html;
+  }).withFailureHandler(function(){document.getElementById('hg-content').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).hgGetOgrenciler();
+}
+
+function renderHgStratejiForm(){
+  var holder=document.getElementById('hg-content');
+  holder.innerHTML=
+    '<div class="card"><div class="card-header"><span class="card-title">'+t('new_strat')+'</span></div>'+
+    '<div class="form-group"><label class="form-label">'+t('st_title')+'</label><input type="text" class="form-input" id="hg-s-baslik" placeholder="'+t('st_title_ph')+'"></div>'+
+    '<div class="form-group"><label class="form-label">'+t('st_desc')+'</label><textarea class="form-textarea" id="hg-s-aciklama" placeholder="'+t('st_desc_ph')+'"></textarea></div>'+
+    '<div class="form-group"><label class="form-label">'+t('st_type')+'</label><select class="form-select" id="hg-s-tip"><option>'+t('inc_type')+'</option><option>'+t('disc_type')+'</option><option>'+t('fb_type')+'</option><option>'+t('general_type')+'</option></select></div>'+
+    '<div class="form-group"><label class="form-label">'+t('st_target')+'</label><select class="form-select" id="hg-s-hedef"><option value="'+t('all_type')+'">'+t('all_type')+'</option><option>'+t('pasif')+'</option><option>'+t('aktif')+'</option><option>'+t('harekete')+'</option></select></div>'+
+    '<button class="btn btn-primary btn-block" onclick="hgStratejiEkle()">'+t('save_strat')+'</button></div>'+
+    '<div id="hg-strateji-listesi"><div class="spinner"></div></div>';
+  loadHgStratejiListesi();
+}
+
+function loadHgStratejiListesi(){
+  google.script.run.withSuccessHandler(function(liste){
+    var el=document.getElementById('hg-strateji-listesi');if(!el)return;
+    if(liste.length===0){el.innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('no_strat_feedback')+'</span></div>';return;}
+    var html='<div class="card"><div class="card-header"><span class="card-title">'+t('existing_strat')+'</span></div>';
+    for(var i=0;i<liste.length;i++){var s=liste[i];
+      html+='<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">'+
+        '<div><strong style="font-size:.85rem">'+escapeHtml(s.baslik)+'</strong><br><span style="font-size:.7rem;color:var(--text-muted)">'+escapeHtml(s.tip||'')+' · '+escapeHtml(s.hedefDurum||'')+'</span></div>'+
+        '<button class="btn btn-sm" style="background:var(--danger-light);color:var(--danger);border:none" onclick="hgStratejiSil(\''+s.id+'\')">'+t('delete')+'</button></div>';}
+    html+='</div>';el.innerHTML=html;
+  }).withFailureHandler(function(){var el=document.getElementById('hg-strateji-listesi');if(el)el.innerHTML='';}).hgGetTumStratejiler();
+}
+
+function hgStratejiEkle(){
+  var baslik=document.getElementById('hg-s-baslik').value.trim();
+  var aciklama=document.getElementById('hg-s-aciklama').value.trim();
+  var tip=document.getElementById('hg-s-tip').value;
+  var hedef=document.getElementById('hg-s-hedef').value;
+  if(!baslik){toast(t('title_required_gen'),'error');return;}
+  google.script.run.withSuccessHandler(function(r){if(r.error){toast(t('save_err'),'error');return;}toast(t('strat_added'),'success');document.getElementById('hg-s-baslik').value='';document.getElementById('hg-s-aciklama').value='';loadHgStratejiListesi();}).withFailureHandler(function(){toast(t('conn_error'),'error');}).hgStratejiEkle(baslik,aciklama,tip,hedef);
+}
+
+function hgStratejiSil(id){google.script.run.withSuccessHandler(function(r){if(r.basarili){toast(t('strat_del'),'info');loadHgStratejiListesi();}}).withFailureHandler(function(){toast(t('del_err'),'error');}).hgStratejiSil(id);}
+
+function renderHgTesvikForm(){
+  var holder=document.getElementById('hg-content');
+  holder.innerHTML=
+    '<div class="card"><div class="card-header"><span class="card-title">'+t('new_inc')+'</span></div>'+
+    '<div class="form-group"><label class="form-label">'+t('inc_title')+'</label><input type="text" class="form-input" id="hg-t-baslik" placeholder="'+t('inc_title_ph')+'"></div>'+
+    '<div class="form-group"><label class="form-label">'+t('inc_desc')+'</label><textarea class="form-textarea" id="hg-t-aciklama" placeholder="'+t('inc_desc_ph')+'"></textarea></div>'+
+    '<div class="form-group"><label class="form-label">'+t('inc_points')+'</label><input type="number" class="form-input" id="hg-t-puan" value="10" min="1"></div>'+
+    '<div class="form-group"><label class="form-label">'+t('inc_stock')+'</label><input type="number" class="form-input" id="hg-t-stok" value="5" min="1"></div>'+
+    '<button class="btn btn-primary btn-block" onclick="hgTesvikEkle()">'+t('save_inc')+'</button></div>'+
+    '<div id="hg-tesvik-listesi"><div class="spinner"></div></div>';
+  loadHgTesvikListesi();
+}
+
+function loadHgTesvikListesi(){
+  google.script.run.withSuccessHandler(function(liste){
+    var el=document.getElementById('hg-tesvik-listesi');if(!el)return;
+    if(liste.length===0){el.innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('no_inc_yet')+'</span></div>';return;}
+    var html='<div class="card"><div class="card-header"><span class="card-title">'+t('existing_inc')+'</span></div>';
+    for(var i=0;i<liste.length;i++){var ti=liste[i];
+      html+='<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--border)">'+
+        '<div><strong style="font-size:.85rem">'+escapeHtml(ti.baslik)+'</strong><br><span style="font-size:.7rem;color:var(--text-muted)">+'+ti.puan+' '+t('stat_points').toLowerCase()+' · '+ti.stok+' '+t('left_stock').replace(' ','')+'</span></div>'+
+        '<button class="btn btn-sm" style="background:var(--danger-light);color:var(--danger);border:none" onclick="hgTesvikSil(\''+ti.id+'\')">'+t('delete')+'</button></div>';}
+    html+='</div>';el.innerHTML=html;
+  }).withFailureHandler(function(){var el=document.getElementById('hg-tesvik-listesi');if(el)el.innerHTML='';}).hgGetTumTesvikler();
+}
+
+function hgTesvikEkle(){
+  var baslik=document.getElementById('hg-t-baslik').value.trim();
+  var aciklama=document.getElementById('hg-t-aciklama').value.trim();
+  var puan=Number(document.getElementById('hg-t-puan').value);
+  var stok=Number(document.getElementById('hg-t-stok').value);
+  if(!baslik){toast(t('title_required_gen'),'error');return;}
+  google.script.run.withSuccessHandler(function(r){if(r.error){toast(t('save_err'),'error');return;}toast(t('inc_added'),'success');document.getElementById('hg-t-baslik').value='';document.getElementById('hg-t-aciklama').value='';loadHgTesvikListesi();}).withFailureHandler(function(){toast(t('conn_error'),'error');}).hgTesvikEkle(baslik,aciklama,puan,stok);
+}
+
+function hgTesvikSil(id){google.script.run.withSuccessHandler(function(r){if(r.basarili){toast(t('inc_del'),'info');loadHgTesvikListesi();}}).withFailureHandler(function(){toast(t('del_err'),'error');}).hgTesvikSil(id);}
+
+function loadHgBildirimler(){
+  google.script.run.withSuccessHandler(function(liste){
+    var holder=document.getElementById('hg-content');
+    if(liste.length===0){holder.innerHTML='<div class="empty-state"><span class="empty-state-icon">💬</span><div class="empty-state-title">'+t('no_strat_feedback')+'</div></div>';return;}
+    var html='<div class="card"><div class="card-header"><span class="card-title">'+t('all_feedback')+' ('+liste.length+')</span></div>';
+    for(var i=0;i<liste.length;i++){var g=liste[i];
+      html+='<div style="padding:10px 0;border-bottom:1px solid var(--border)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'+
+        '<strong style="font-size:.85rem">'+escapeHtml(g.ogrenciAd||t('unknown'))+'</strong>'+
+        '<span style="font-size:.7rem;color:var(--text-muted)">'+(g.tarih||'')+'</span></div>'+
+        '<span style="font-size:.75rem;color:var(--text-muted)">'+t('strat_prefix')+escapeHtml(g.stratejiBaslik||t('unknown'))+'</span><br>'+
+        '<span style="color:var(--warning)">'+'★'.repeat(Number(g.puan)||0)+'</span> '+
+        '<span style="font-size:.8rem;color:var(--text-secondary)">'+escapeHtml(g.yorum||'')+'</span></div>';}
+    html+='</div>';holder.innerHTML=html;
+  }).withFailureHandler(function(){document.getElementById('hg-content').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).hgTumGeriBildirimler();
+}
+
+function loadHgBuluslar(){
+  google.script.run.withSuccessHandler(function(liste){
+    var holder=document.getElementById('hg-content');
+    if(liste.length===0){holder.innerHTML='<div class="empty-state"><span class="empty-state-icon">💡</span><div class="empty-state-title">'+t('no_disc')+'</div></div>';return;}
+    var html='<div class="card"><div class="card-header"><span class="card-title">'+t('all_disc')+' ('+liste.length+')</span></div>';
+    for(var i=0;i<liste.length;i++){var b=liste[i];
+      html+='<div style="padding:10px 0;border-bottom:1px solid var(--border)"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">'+
+        '<strong style="font-size:.85rem">'+escapeHtml(b.ogrenciAd||t('unknown'))+': '+escapeHtml(b.baslik)+'</strong>'+
+        '<span style="font-size:.7rem;color:var(--text-muted)">'+(b.tarih||'')+'</span></div>'+
+        '<p style="font-size:.8rem;color:var(--text-secondary)">'+escapeHtml(b.aciklama||'')+'</p>'+
+        '<span style="font-size:.75rem">'+t('joy_level')+': '+'★'.repeat(Number(b.hazDerecesi)||0)+'</span></div>';}
+    html+='</div>';holder.innerHTML=html;
+  }).withFailureHandler(function(){document.getElementById('hg-content').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).hgTumBuluslar();
+}
+
+function loadHgAnalitik(){
+  google.script.run.withSuccessHandler(function(data){
+    var holder=document.getElementById('hg-content');
+    if(data.error){holder.innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('data_error')+'</span></div>';return;}
+    var html='<div class="stats-grid">'+
+      '<div class="stat-card"><div class="stat-value" style="color:var(--warning)">'+(data.pasif||0)+'</div><div class="stat-label">'+t('pasif')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-value" style="color:var(--pri)">'+(data.aktif||0)+'</div><div class="stat-label">'+t('aktif')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-value" style="color:var(--success)">'+(data.hareketli||0)+'</div><div class="stat-label">'+t('harekete')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-value">'+(data.ortPuan||0)+'</div><div class="stat-label">'+t('avg_pts')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-value">'+(data.gbSayisi||0)+'</div><div class="stat-label">'+t('stat_feedback')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-value">'+(data.ortHaz||0)+'</div><div class="stat-label">'+t('avg_joy')+'</div></div></div>';
+    html+='<div class="chart-box"><canvas id="hg-chart-durum"></canvas></div>';holder.innerHTML=html;
+    setTimeout(function(){
+      var ctx=document.getElementById('hg-chart-durum');
+      if(ctx&&state.charts.hgDurum)state.charts.hgDurum.destroy();
+      if(ctx){state.charts.hgDurum=new Chart(ctx,{type:'doughnut',data:{labels:[t('pasif'),t('aktif'),t('harekete')],datasets:[{data:[data.pasif||0,data.aktif||0,data.hareketli||0],backgroundColor:['#f59e0b','#6366f1','#10b981']}]},options:{responsive:true,plugins:{legend:{position:'bottom'}}}});}
+    },200);
+  }).withFailureHandler(function(){document.getElementById('hg-content').innerHTML='<div class="empty-state"><span class="empty-state-text">'+t('conn_error')+'</span></div>';}).hgAnalitik();
+}
+
+function escapeHtml(text){if(!text)return '';var div=document.createElement('div');div.textContent=text;return div.innerHTML;}
+
+window.addEventListener('DOMContentLoaded',init);
+</script>

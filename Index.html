@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <?!= include('Stylesheet'); ?>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="toast-container" id="toast-container"></div>
+
+<div class="modal-overlay" id="modal-pin">
+  <div class="modal">
+    <div class="modal-title" data-i18n="hg_login_title">Hoca Girişi</div>
+    <div class="modal-sub" data-i18n="hg_enter_pin">Devam etmek için PIN kodunu girin</div>
+    <div class="form-group">
+      <input type="password" class="form-input" id="pin-input" placeholder="PIN" maxlength="6" autocomplete="off">
+    </div>
+    <button class="btn btn-primary btn-block" onclick="hgDogrula()" data-i18n="hg_login">Giriş Yap</button>
+    <button class="btn btn-outline btn-block" style="margin-top:8px" onclick="hgIptal()" data-i18n="cancel">Vazgeç</button>
+  </div>
+</div>
+
+<div id="app">
+
+  <header class="app-header">
+    <h1 id="header-title" data-i18n="app_title">Harekete Geçirici</h1>
+    <div class="header-actions">
+      <span id="header-user" style="font-size:.8rem;color:var(--pri);margin-right:4px;cursor:pointer;font-weight:600" onclick="navigate('profil')"></span>
+      <button class="lang-toggle" id="lang-btn" onclick="toggleLang()" title="TR/EN">TR</button>
+      <button class="btn-icon" onclick="cikisYap()" title="Çıkış Yap" style="display:none" id="btn-logout">&#8592;</button>
+    </div>
+  </header>
+
+  <!-- ═══ ÖĞRENCİ EKRANLARI ═══════════════════════════════════════════════════════ -->
+
+  <div class="screen active" id="screen-welcome">
+    <div class="card welcome-card">
+      <span class="welcome-icon">🚀</span>
+      <h2 class="welcome-title" data-i18n="welcome_title">Hoş Geldin!</h2>
+      <p class="welcome-sub" data-i18n="welcome_sub">Seni tanıyalım, sana özel teşvikler ve stratejiler hazırlayalım.</p>
+      <div class="form-group">
+        <label class="form-label" data-i18n="name_label">Adın Soyadın</label>
+        <input type="text" class="form-input" id="giris-ad" data-i18n-placeholder="name_placeholder" placeholder="Adını yaz">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="email_label">E-posta Adresin</label>
+        <input type="email" class="form-input" id="giris-email" data-i18n-placeholder="email_placeholder" placeholder="eposta@dicle.edu.tr">
+      </div>
+      <button class="btn btn-primary btn-block" onclick="girisYap()" data-i18n="login">Giriş Yap</button>
+      <p style="margin-top:16px;font-size:.75rem;color:var(--text-muted)">
+        <a href="javascript:void(0)" onclick="hgModunaGec()" style="color:var(--text-muted)" data-i18n="teacher_link">Hoca girişi</a>
+      </p>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-home">
+    <div class="stats-grid" id="home-stats"></div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="quick_access">Hızlı Erişim</span></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-accent btn-sm" onclick="navigate('tesvikler')" data-i18n="incentives">🎁 Teşvikler</button>
+        <button class="btn btn-outline btn-sm" onclick="navigate('stratejiler')" data-i18n="strategies">📋 Stratejiler</button>
+        <button class="btn btn-outline btn-sm" onclick="navigate('geribildirim')" data-i18n="feedback">💬 Geri Bildirim</button>
+        <button class="btn btn-outline btn-sm" onclick="navigate('bulus')" data-i18n="discovery">💡 Buluş Defteri</button>
+      </div>
+    </div>
+    <div class="card" id="home-suggestions"><div class="spinner"></div></div>
+  </div>
+
+  <div class="screen" id="screen-tesvikler">
+    <div id="tesvik-list"><div class="spinner"></div></div>
+  </div>
+
+  <div class="screen" id="screen-stratejiler">
+    <div id="strateji-list"><div class="spinner"></div></div>
+  </div>
+
+  <div class="screen" id="screen-geribildirim">
+    <div id="gb-list"><div class="spinner"></div></div>
+  </div>
+
+  <div class="screen" id="screen-bulus">
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="new_discovery">Yeni Buluş Ekle</span></div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="what_discovered">Bulduğun veya keşfettiğin şey</label>
+        <input type="text" class="form-input" id="bulus-baslik" data-i18n-placeholder="disc_placeholder" placeholder="Ne keşfettin?">
+      </div>
+      <div class="form-group">
+        <label class="form-label" data-i18n="how_happened">Nasıl oldu? Biraz anlat</label>
+        <textarea class="form-textarea" id="bulus-aciklama" data-i18n-placeholder="describe_disc" placeholder="Keşfini detaylandır..."></textarea>
+      </div>
+      <div class="form-group">
+        <label class="form-label"><span data-i18n="joy_level">Haz Derecesi</span> <span id="haz-deger-label">3</span></label>
+        <div class="haz-slider-wrapper">
+          <input type="range" class="haz-slider" id="bulus-haz" min="1" max="5" value="3" oninput="document.getElementById('haz-deger-label').textContent=this.value">
+          <div class="haz-emojis"><span>😐</span><span>🙂</span><span>😊</span><span>😄</span><span>🤩</span></div>
+        </div>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="bulusEkle()" data-i18n="save_discovery">Buluşunu Kaydet</button>
+    </div>
+    <div class="card">
+      <div class="card-header"><span class="card-title" data-i18n="disc_history">Buluş Geçmişin</span></div>
+      <div id="bulus-timeline"><div class="spinner"></div></div>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-profil">
+    <div class="card"><div class="card-header"><span class="card-title" data-i18n="engagement">📊 Katılım Analizin</span></div></div>
+    <div class="chart-box"><canvas id="chart-geriBildirim"></canvas></div>
+    <div class="chart-box"><canvas id="chart-haz"></canvas></div>
+  </div>
+
+  <!-- ═══ HOCA EKRANLARI ═══════════════════════════════════════════════════════════ -->
+
+  <div class="screen" id="screen-hg">
+    <div class="teacher-nav" id="hg-nav">
+      <button class="t-pill active" data-hg="ogrenciler" data-i18n="hg_students">👥 Öğrenciler</button>
+      <button class="t-pill" data-hg="strateji-ekle" data-i18n="hg_add_strat">📋 Strateji Ekle</button>
+      <button class="t-pill" data-hg="tesvik-ekle" data-i18n="hg_add_inc">🎁 Teşvik Ekle</button>
+      <button class="t-pill" data-hg="bildirimler" data-i18n="hg_feedback">💬 Bildirimler</button>
+      <button class="t-pill" data-hg="buluslar" data-i18n="hg_discoveries">💡 Buluşlar</button>
+      <button class="t-pill" data-hg="analitik" data-i18n="hg_analytics">📊 Analitik</button>
+    </div>
+    <div id="hg-content"></div>
+  </div>
+
+  <!-- ═══ ALT GEZİNME ─────────────────────────────────────────────────── -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="nav-item active" data-screen="home"><span class="nav-icon">🏠</span><span data-i18n="nav_home">Ana Sayfa</span></button>
+    <button class="nav-item" data-screen="tesvikler"><span class="nav-icon">🎁</span><span data-i18n="nav_incentives">Teşvikler</span></button>
+    <button class="nav-item" data-screen="stratejiler"><span class="nav-icon">📋</span><span data-i18n="nav_strategies">Stratejiler</span></button>
+    <button class="nav-item" data-screen="geribildirim"><span class="nav-icon">💬</span><span data-i18n="nav_feedback">G.Bildirim</span></button>
+    <button class="nav-item" data-screen="bulus"><span class="nav-icon">💡</span><span data-i18n="nav_discovery">Buluş</span></button>
+  </nav>
+
+</div>
+
+<?!= include('JavaScript'); ?>
+</body>
+</html>
